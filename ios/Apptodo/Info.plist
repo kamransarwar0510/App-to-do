@@ -24,29 +24,104 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	
+	<!-- Network Security -->
 	<key>NSAppTransportSecurity</key>
 	<dict>
-	  <!-- Do not change NSAllowsArbitraryLoads to true, or you will risk app rejection! -->
 		<key>NSAllowsArbitraryLoads</key>
 		<false/>
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	
+	<!-- Calendar Access for Task Management -->
+	<key>NSCalendarsUsageDescription</key>
+	<string>Apptodo needs access to your calendar to sync tasks and events for better productivity management.</string>
+	
+	<!-- Reminders Access -->
+	<key>NSRemindersUsageDescription</key>
+	<string>Apptodo needs access to your reminders to help you manage and organize your tasks effectively.</string>
+	
+	<!-- Location Services (for location-based tasks) -->
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string></string>
+	<string>Apptodo uses your location to provide location-based task reminders and organize tasks by location.</string>
+	
+	<!-- Push Notifications for Task Reminders -->
+	<key>NSUserNotificationUsageDescription</key>
+	<string>Apptodo sends notifications to remind you about your important tasks and deadlines.</string>
+	
+	<!-- Camera Access (for attaching photos to tasks) -->
+	<key>NSCameraUsageDescription</key>
+	<string>Apptodo needs camera access to let you attach photos and documents to your tasks.</string>
+	
+	<!-- Photo Library Access -->
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Apptodo needs access to your photo library to attach images and documents to your tasks.</string>
+	
+	<!-- Microphone (for voice notes) -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Apptodo needs microphone access to record voice notes and audio reminders for your tasks.</string>
+	
+	<!-- Custom Fonts for Icons (React Native Vector Icons) -->
+	<key>UIAppFonts</key>
+	<array>
+		<string>AntDesign.ttf</string>
+		<string>Entypo.ttf</string>
+		<string>EvilIcons.ttf</string>
+		<string>Feather.ttf</string>
+		<string>FontAwesome.ttf</string>
+		<string>FontAwesome5_Brands.ttf</string>
+		<string>FontAwesome5_Regular.ttf</string>
+		<string>FontAwesome5_Solid.ttf</string>
+		<string>Foundation.ttf</string>
+		<string>Ionicons.ttf</string>
+		<string>MaterialIcons.ttf</string>
+		<string>MaterialCommunityIcons.ttf</string>
+		<string>SimpleLineIcons.ttf</string>
+		<string>Octicons.ttf</string>
+		<string>Zocial.ttf</string>
+	</array>
+	
+	<!-- Background Modes for Task Notifications -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>background-processing</string>
+		<string>remote-notification</string>
+	</array>
+	
+	<!-- New Architecture -->
+	<key>RCTNewArchEnabled</key>
+	<true/>
+	
+	<!-- Launch Screen -->
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
+	
+	<!-- Device Capabilities -->
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
 		<string>arm64</string>
 	</array>
+	
+	<!-- Supported Interface Orientations -->
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	
+	<!-- Status Bar Appearance -->
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
+	
+	<!-- Support for iPhone and iPad -->
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
 </dict>
 </plist>
