@@ -77,7 +77,7 @@ export const scheduleDailyReminders = async () => {
       id: 'morning-reminder',
     },
     {
-      hour: 2,
+      hour: 14,
       minute: 30,
       title: 'Reflect & Prepare for Tomorrow',
       body: 'Review your accomplishments and add any tasks for tomorrow. Set yourself up for success!',

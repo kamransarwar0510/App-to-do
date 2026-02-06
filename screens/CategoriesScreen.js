@@ -5,6 +5,8 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'react-native-linear-gradient';
+import BannerAdComponent from '../services/BannerAdComponent';
+
 
 const CategoriesScreen = () => {
   const { getCategoryStats, renameCategory, deleteCategory } = useTask();
@@ -102,6 +104,10 @@ const CategoriesScreen = () => {
           contentContainerStyle={{ paddingBottom: 30 }}
         />
       </View>
+      {/* Banner Ad at bottom */}
+            <View style={styles.fixedAdContainer}>
+              <BannerAdComponent />
+            </View>
     </SafeAreaView>
   );
 };
@@ -187,6 +193,23 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   empty: { textAlign: 'center', color: '#64748b', marginTop: 40 },
+  fixedAdContainer: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    width: '100%',
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    paddingVertical: 5,
+    borderTopWidth: 1,
+    borderColor: '#e6e6e6',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: -2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 5,
+  },
 });
 
 export default CategoriesScreen; 

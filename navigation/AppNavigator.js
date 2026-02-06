@@ -11,7 +11,8 @@ const Stack = createStackNavigator();
 export default function AppNavigator() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="MainTabs" component={MainTabNavigator} />
+      <Stack.Screen name="SplashScreen" component={require('../screens/SplashScreen').default} />
+      <Stack.Screen name="MainTabNavigator" component={MainTabNavigator} />
       <Stack.Screen name="AddTask" component={AddTaskScreen} options={{ headerShown: false, title: 'Add Task' }} />
       <Stack.Screen name="PendingTasks" component={PendingTasksScreen} />
         <Stack.Screen name="TaskDetail" component={TaskDetailScreen} />

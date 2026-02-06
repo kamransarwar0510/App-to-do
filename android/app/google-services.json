@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "944695676755",
+    "project_id": "to-do-list---task-reminder",
+    "storage_bucket": "to-do-list---task-reminder.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:944695676755:android:76f7105bf6460062381ba6",
+        "android_client_info": {
+          "package_name": "com.todolist.taskmanager.dailytaskreminder"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA64TWw6uTZbYmtAqdN50MBlWjjnekXbjU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

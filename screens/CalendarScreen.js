@@ -15,6 +15,7 @@ import {
 import { useTask } from '../contexts/TaskContext';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { LinearGradient } from 'react-native-linear-gradient';
+import BannerAdComponent from '../services/BannerAdComponent';
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
@@ -185,7 +186,7 @@ const CalendarScreen = ({ navigation }) => {
   };
 
   const renderTaskItem = ({ item }) => (
-    <TouchableOpacity style={styles.taskItem} activeOpacity={0.7} onPress={() => navigation.navigate('EditTask', { task: item })}>
+    <TouchableOpacity style={styles.taskItem} activeOpacity={0.7} onPress={() => navigation.navigate('TaskDetail', { task: item })}>
       <View style={[styles.taskIndicator, { backgroundColor: getCategoryColor(item.category) }]} />
       <View style={styles.taskContent}>
         <Text style={styles.taskTitle}>{item.title}</Text>
@@ -311,6 +312,10 @@ const CalendarScreen = ({ navigation }) => {
           <Icon name="add" size={24} color="#fff" />
         </LinearGradient>
       </TouchableOpacity>
+       {/* Banner Ad at bottom */}
+      <View style={styles.fixedAdContainer}>
+        <BannerAdComponent />
+      </View>
 
       {renderReminderModal()}
     </View>
@@ -397,6 +402,23 @@ const styles = StyleSheet.create({
   fab: { position: 'absolute', right: 20, bottom: 20, width: 56, height: 56, borderRadius: 28, shadowColor: '#667eea', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 8, elevation: 8 },
   fabGradient: { width: '100%', height: '100%', borderRadius: 28, justifyContent: 'center', alignItems: 'center' },
   bottomSpacing: { height: 80 },
+  fixedAdContainer: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    width: '100%',
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    paddingVertical: 5,
+    borderTopWidth: 1,
+    borderColor: '#e6e6e6',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: -2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 5,
+  },
 });
 
 export default CalendarScreen;

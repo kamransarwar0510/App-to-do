@@ -19,6 +19,8 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { LinearGradient } from 'react-native-linear-gradient';
 import { scheduleNotification } from '../utils/notifications';
+import BannerAdComponent from '../services/BannerAdComponent';
+import AdManager from '../services/AdManager';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -51,6 +53,20 @@ const MineScreen = () => {
   const [celebrationAnim] = useState(new Animated.Value(0));
   const [showCelebration, setShowCelebration] = useState(false);
 
+  // Initialize Ad Manager when component mounts
+  useEffect(() => {
+    const initializeAds = async () => {
+      try {
+        await AdManager.initialize();
+        console.log('Ad Manager initialized in MineScreen');
+      } catch (error) {
+        console.error('Failed to initialize Ad Manager:', error);
+      }
+    };
+
+    initializeAds();
+  }, []);
+
   const allCategories = uniqueArray([...defaultCategories, ...(categories || [])]);
 
   // Separate completed and pending tasks
@@ -75,13 +91,14 @@ const MineScreen = () => {
     }
   };
 
-  const handleToggleComplete = (task) => {
+  const handleToggleComplete = async (task) => {
     const updatedTask = {
       ...task,
       completed: !task.completed,
     };
 
     if (!task.completed) {
+      // Task is being completed
       setShowCelebration(true);
 
       // Show animation with delay and slower fade
@@ -100,6 +117,14 @@ const MineScreen = () => {
       ]).start(() => {
         setShowCelebration(false);
       });
+
+      // Trigger interstitial ad logic
+      try {
+        await AdManager.onTaskCompleted();
+        console.log('Task completion tracked for ads');
+      } catch (error) {
+        console.error('Failed to track task completion for ads:', error);
+      }
     }
 
     updateTask(updatedTask);
@@ -183,6 +208,15 @@ const MineScreen = () => {
     return colors[category] || '#43e97b';
   };
 
+  // Debug function to test interstitial ad (remove in production)
+  const testInterstitialAd = async () => {
+    try {
+      await AdManager.forceShowInterstitial();
+    } catch (error) {
+      console.error('Failed to show test interstitial:', error);
+    }
+  };
+
   const renderTaskItem = ({ item }) => (
     <View style={[styles.taskItem, item.completed && styles.completedTask]}>
       <TouchableOpacity
@@ -241,35 +275,35 @@ const MineScreen = () => {
   );
 
   const renderItemWithSection = ({ item, index }) => {
-  const allTasks = [...filteredPendingTasks, ...filteredCompletedTasks];
-  const isCompleted = item.completed;
-  const isFirstPending = !isCompleted && index === 0;
-  const isFirstCompleted = isCompleted && index === filteredPendingTasks.length;
+    const allTasks = [...filteredPendingTasks, ...filteredCompletedTasks];
+    const isCompleted = item.completed;
+    const isFirstPending = !isCompleted && index === 0;
+    const isFirstCompleted = isCompleted && index === filteredPendingTasks.length;
 
-  return (
-    <View>
-      {isFirstPending && filteredPendingTasks.length > 0 && (
-        <View style={styles.completedSectionHeader}>
-          <View style={styles.divider} />
-          <Text style={styles.completedSectionTitle}>
-            Pending Tasks ({filteredPendingTasks.length})
-          </Text>
-          <View style={styles.divider} />
-        </View>
-      )}
-      {isFirstCompleted && filteredCompletedTasks.length > 0 && (
-        <View style={styles.completedSectionHeader}>
-          <View style={styles.divider} />
-          <Text style={styles.completedSectionTitle}>
-            Completed Tasks ({filteredCompletedTasks.length})
-          </Text>
-          <View style={styles.divider} />
-        </View>
-      )}
-      {renderTaskItem({ item })}
-    </View>
-  );
-};
+    return (
+      <View>
+        {isFirstPending && filteredPendingTasks.length > 0 && (
+          <View style={styles.completedSectionHeader}>
+            <View style={styles.divider} />
+            <Text style={styles.completedSectionTitle}>
+              Pending Tasks ({filteredPendingTasks.length})
+            </Text>
+            <View style={styles.divider} />
+          </View>
+        )}
+        {isFirstCompleted && filteredCompletedTasks.length > 0 && (
+          <View style={styles.completedSectionHeader}>
+            <View style={styles.divider} />
+            <Text style={styles.completedSectionTitle}>
+              Completed Tasks ({filteredCompletedTasks.length})
+            </Text>
+            <View style={styles.divider} />
+          </View>
+        )}
+        {renderTaskItem({ item })}
+      </View>
+    );
+  };
 
   return (
     <View style={styles.container}>
@@ -288,6 +322,15 @@ const MineScreen = () => {
             <Text style={styles.subtitle}>Manage Your Tasks</Text>
           </View>
           
+          {/* Debug button for testing ads (remove in production) */}
+          {__DEV__ && (
+            <TouchableOpacity
+              style={styles.debugButton}
+              onPress={testInterstitialAd}
+            >
+              <Text style={styles.debugButtonText}>Test Ad</Text>
+            </TouchableOpacity>
+          )}
         </View>
       </LinearGradient>
 
@@ -326,7 +369,7 @@ const MineScreen = () => {
             onChangeText={setNewCategory}
             style={styles.addCategoryInput}
             onSubmitEditing={handleAddCategory}
-            placeholderTextColor="#e6e6e6" // Explicitly set placeholder color for dark theme visibility
+            placeholderTextColor="#e6e6e6"
           />
           <TouchableOpacity style={styles.addCategoryButton} onPress={handleAddCategory}>
             <Icon name="add" size={20} color="#667eea" />
@@ -349,6 +392,7 @@ const MineScreen = () => {
         />
       )}
 
+      {/* Edit Task Modal */}
       <Modal
         animationType="slide"
         transparent={true}
@@ -451,6 +495,7 @@ const MineScreen = () => {
         </View>
       </Modal>
 
+      {/* Floating Action Button */}
       <TouchableOpacity
         style={styles.fab}
         onPress={() => navigation.navigate('AddTask')}
@@ -463,6 +508,7 @@ const MineScreen = () => {
         </LinearGradient>
       </TouchableOpacity>
 
+      {/* Celebration Animation */}
       {showCelebration && (
         <Animated.View
           style={[
@@ -488,6 +534,11 @@ const MineScreen = () => {
           </LinearGradient>
         </Animated.View>
       )}
+
+      {/* Banner Ad at bottom */}
+      <View style={styles.fixedAdContainer}>
+        <BannerAdComponent />
+      </View>
     </View>
   );
 };
@@ -495,7 +546,8 @@ const MineScreen = () => {
 const styles = StyleSheet.create({
   container: { 
     flex: 1, 
-    backgroundColor: '#f8fafc'
+    backgroundColor: '#f8fafc',
+    paddingBottom: 60, // Add space for banner ad
   },
   scrollContent: {
     flexGrow: 1,
@@ -530,6 +582,18 @@ const styles = StyleSheet.create({
   subtitle: {
     fontSize: 20,
     color: 'rgba(255,255,255,0.7)',
+  },
+  debugButton: {
+    backgroundColor: 'rgba(255,255,255,0.2)',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 12,
+    marginTop: 10,
+  },
+  debugButtonText: {
+    color: '#fff',
+    fontSize: 12,
+    fontWeight: '600',
   },
   tabsContainer: {
     paddingHorizontal: 20,
@@ -823,7 +887,7 @@ const styles = StyleSheet.create({
   },
   fab: {
     position: 'absolute',
-    bottom: 32,
+    bottom: 92, // Move up to be above the banner ad
     right: 32,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -860,6 +924,23 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 18,
     fontWeight: 'bold',
+  },
+  fixedAdContainer: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    width: '100%',
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    paddingVertical: 5,
+    borderTopWidth: 1,
+    borderColor: '#e6e6e6',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: -2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 5,
   },
 });
 

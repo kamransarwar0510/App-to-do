@@ -16,6 +16,7 @@ import { useNavigation } from '@react-navigation/native';
 import { useTask } from '../contexts/TaskContext';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { LinearGradient } from 'react-native-linear-gradient';
+import BannerAdComponent from '../services/BannerAdComponent';
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
@@ -345,7 +346,12 @@ const TasksScreen = () => {
 
         
         <View style={styles.bottomSpacing} />
+        
       </ScrollView>
+      {/* Banner Ad at bottom */}
+      <View style={styles.fixedAdContainer}>
+        <BannerAdComponent />
+      </View>
       </SafeAreaView>
   );
 };
@@ -677,6 +683,23 @@ const styles = StyleSheet.create({
   },
   bottomSpacing: {
     height: 20,
+  },
+  fixedAdContainer: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    width: '100%',
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    paddingVertical: 5,
+    borderTopWidth: 1,
+    borderColor: '#e6e6e6',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: -2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 5,
   },
 });
 
