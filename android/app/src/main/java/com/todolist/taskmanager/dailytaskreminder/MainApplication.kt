@@ -1,4 +1,4 @@
-package com.apptodo
+package com.todolist.taskmanager.dailytaskreminder
 
 import android.app.Application
 import com.facebook.react.PackageList

@@ -1,4 +1,4 @@
-package com.apptodo
+package com.todolist.taskmanager.dailytaskreminder
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
